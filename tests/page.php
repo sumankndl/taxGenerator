@@ -57,6 +57,7 @@ $posts = [
     ['historical rates', ['gross_income' => '85000', 'rates' => 'assignment'], '$27,330.00'],
     ['low income', ['gross_income' => '20k'], '$0.00'],
     ['weekly income with levy', ['gross_income' => '1 500', 'period' => 'week', 'levy' => '1'], '$15,480.00'],
+    ['income with cents and levy', ['gross_income' => '276288.30', 'levy' => '1'], '$95,725.51'],
     ['deductions', ['gross_income' => '80000', 'deductions' => '5000'], '$13,020.00'],
 ];
 foreach ($posts as [$name, $fields, $tax]) {

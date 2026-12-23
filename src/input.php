@@ -2,9 +2,9 @@
 // Reading and checking what was typed into the form.
 require_once __DIR__ . '/tax.php';
 
-// Turns form text such as "75,000", "$75 000.50" or "75k" into a number.
+// Turns form text such as "75,000", "$75 000.50" or "75k" into whole cents.
 // Returns null when the text is not a valid, non-negative amount.
-function parse_amount(mixed $text): ?float
+function parse_amount(mixed $text): ?int
 {
     if (!is_string($text)) {
         return null;
@@ -14,13 +14,13 @@ function parse_amount(mixed $text): ?float
     $text = ltrim(ltrim($text, '$'));
 
     // "75k" and "75.5k" mean thousands.
-    if (preg_match('/^(\d{1,9}(?:\.\d{1,3})?) ?k$/Di', $text, $match)) {
-        return (float) $match[1] * 1000;
+    if (preg_match('/^(\d{1,9})(?:\.(\d{1,3}))? ?k$/Di', $text, $match)) {
+        return ((int) $match[1] * 1000 + (int) str_pad($match[2] ?? '', 3, '0')) * 100;
     }
-    if (!preg_match('/^(\d{1,12}|\d{1,3}(,\d{3}){1,3}|\d{1,3}( \d{3}){1,3})(\.\d{1,2})?$/D', $text)) {
+    if (!preg_match('/^(\d{1,12}|\d{1,3}(?:,\d{3}){1,3}|\d{1,3}(?: \d{3}){1,3})(?:\.(\d{1,2}))?$/D', $text, $match)) {
         return null;
     }
-    return (float) str_replace([',', ' '], '', $text);
+    return (int) str_replace([',', ' '], '', $match[1]) * 100 + (int) str_pad($match[2] ?? '', 2, '0');
 }
 
 // The form as it looks before anything is typed.
@@ -29,7 +29,7 @@ function empty_form(): array
     return ['gross_income' => '', 'deductions' => '', 'rates' => DEFAULT_RATES, 'period' => 'year', 'levy' => false];
 }
 
-// Reads a submitted form. Returns [form values to show again, errors by field, yearly amounts].
+// Reads a submitted form. Returns [form values to show again, errors by field, yearly amounts in cents].
 function read_form(array $post): array
 {
     $form = empty_form();
@@ -44,7 +44,7 @@ function read_form(array $post): array
     if ($gross_income === null) {
         $errors['gross_income'] = 'Enter an amount of zero or more, such as 75,000 or 75k.';
     }
-    $deductions = $form['deductions'] === '' ? 0.0 : parse_amount($form['deductions']);
+    $deductions = $form['deductions'] === '' ? 0 : parse_amount($form['deductions']);
     if ($deductions === null || !is_string($post['deductions'] ?? '')) {
         $errors['deductions'] = 'Enter an amount of zero or more, or leave this blank.';
     }
