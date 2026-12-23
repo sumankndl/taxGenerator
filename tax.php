@@ -71,3 +71,22 @@ function tax_breakdown(float $taxable_income, string $rates): array
     }
     return $rows;
 }
+
+// How many times a year each pay period happens.
+const PAY_PERIODS = ['year' => 1, 'month' => 12, 'fortnight' => 26, 'week' => 52];
+
+// The full 2% levy. People on low incomes can pay less; that reduction is not worked out here.
+function medicare_levy(float $taxable_income): float
+{
+    return $taxable_income * 0.02;
+}
+
+// The rate on the next dollar earned, as a percentage.
+function marginal_rate(float $taxable_income, string $rates): int
+{
+    foreach (TAX_BRACKETS[$rates] as [$from, $to, $rate]) {
+        if ($to === null || $taxable_income < $to) {
+            return $rate;
+        }
+    }
+}

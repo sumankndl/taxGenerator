@@ -30,6 +30,11 @@ foreach ([0, 6000.50, 18200.50, 47000, 75000, 250000] as $income) {
     check("breakdown 2026-27 $income", tax_2026_27($income), (float) array_sum(array_column(tax_breakdown($income, '2026-27'), 'tax')));
 }
 
+check('levy', 1500.0, medicare_levy(75000));
+foreach ([[0, 0], [18199, 0], [18200, 15], [75000, 30], [190000, 45], [999999, 45]] as [$income, $rate]) {
+    check("marginal rate $income", $rate, marginal_rate($income, '2026-27'));
+}
+
 $amounts = [['75000', 75000], ['75,000', 75000], ['$1,234,567.89', 1234567.89], [' 0 ', 0], ['', null], ['abc', null],
     ['-1', null], ['1,5', null], ['75,00', null], ['1e5', null], ['1.234', null], [['1'], null], [null, null]];
 foreach ($amounts as [$text, $value]) {
