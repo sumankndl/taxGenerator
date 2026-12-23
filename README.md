@@ -19,6 +19,10 @@ Open http://localhost:8000, enter gross income and any deductions, and choose a 
 
 This is a learning project, not tax advice.
 
+## Design
+
+The logo, colours and Geist font come from [sumankandel.com](https://sumankandel.com). Geist is used under the SIL Open Font License, in `assets/Geist-OFL.txt`.
+
 ## Test it
 
 ```

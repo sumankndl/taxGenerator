@@ -47,3 +47,27 @@ function parse_amount(mixed $text): ?float
     }
     return (float) str_replace(',', '', $text);
 }
+
+// The brackets behind the two functions above, for showing the working: [from, to, rate].
+const TAX_BRACKETS = [
+    'assignment' => [[0, 6000, 0], [6000, 20000, 17], [20000, 50000, 30], [50000, 60000, 42], [60000, null, 47]],
+    '2026-27' => [[0, 18200, 0], [18200, 45000, 15], [45000, 135000, 30], [135000, 190000, 37], [190000, null, 45]],
+];
+
+// Splits taxable income across the brackets. Each row has the income taxed in
+// that bracket, the tax on it, and how full the bracket is as a percentage.
+function tax_breakdown(float $taxable_income, string $rates): array
+{
+    $rows = [];
+    foreach (TAX_BRACKETS[$rates] as [$from, $to, $rate]) {
+        $amount = max(0, min($taxable_income, $to ?? $taxable_income) - $from);
+        $rows[] = [
+            'range' => $to === null ? 'Over $' . number_format($from) : '$' . number_format($from) . ' to $' . number_format($to),
+            'rate' => $rate,
+            'amount' => $amount,
+            'tax' => $amount * $rate / 100,
+            'fill' => $to === null ? ($amount > 0 ? 100 : 0) : round($amount / ($to - $from) * 100, 1),
+        ];
+    }
+    return $rows;
+}

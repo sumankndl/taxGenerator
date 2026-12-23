@@ -24,6 +24,12 @@ foreach ($current as [$income, $tax]) {
     check("2026-27 $income", $tax, tax_2026_27($income));
 }
 
+// The working shown on the page must add up to the tax due.
+foreach ([0, 6000.50, 18200.50, 47000, 75000, 250000] as $income) {
+    check("breakdown assignment $income", tax_assignment_table($income), (float) array_sum(array_column(tax_breakdown($income, 'assignment'), 'tax')));
+    check("breakdown 2026-27 $income", tax_2026_27($income), (float) array_sum(array_column(tax_breakdown($income, '2026-27'), 'tax')));
+}
+
 $amounts = [['75000', 75000], ['75,000', 75000], ['$1,234,567.89', 1234567.89], [' 0 ', 0], ['', null], ['abc', null],
     ['-1', null], ['1,5', null], ['75,00', null], ['1e5', null], ['1.234', null], [['1'], null], [null, null]];
 foreach ($amounts as [$text, $value]) {
