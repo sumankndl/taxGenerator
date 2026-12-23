@@ -4,6 +4,9 @@
 //   repository     its GitHub address, used for the source, issue and licence links
 //   licence        the name of the licence in LICENSE
 $repository = htmlspecialchars($footer['repository']);
+
+// The copyright year is always the current year in Melbourne.
+$year = (new DateTime('now', new DateTimeZone('Australia/Melbourne')))->format('Y');
 ?>
     <footer class="site-footer">
         <div class="container">
@@ -24,7 +27,7 @@ $repository = htmlspecialchars($footer['repository']);
                 </div>
             </div>
             <div class="footer-legal">
-                <p>© 2021 Suman Kandel</p>
+                <p>© <?php echo $year; ?> Suman Kandel</p>
                 <ul class="footer-policies">
                     <li><a href="<?php echo $repository; ?>/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($footer['licence']); ?><span class="sr-only"> (opens in a new tab)</span></a></li>
                     <li class="js-only"><button type="button" data-open-privacy>Privacy &amp; Data Notice</button></li>
