@@ -4,7 +4,8 @@ body {
 }
 main {
     display: block;
-    width: 450px;
+    max-width: 450px;
+    box-sizing: border-box;
     margin: 0 auto;
     padding: 1em;
     background: white;
@@ -20,7 +21,9 @@ label {
     padding-right: 1em;
     padding-bottom: .5em;
 }
-#data input {
+#data input,
+#data select {
+    box-sizing: border-box;
     float: left;
     width: 15em;
     margin-bottom: .5em;
@@ -33,4 +36,7 @@ label {
 }
 br {
     clear: left;
+}
+.errors {
+    color: #b00020;
 }

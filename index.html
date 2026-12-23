@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width", initial-scale="1.0">
-    <title>Product Discount Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Payable Calculator</title>
     <link rel="stylesheet" type="text/css" href="main.css">
 </head>
 
@@ -14,11 +14,17 @@
        <!--  Form for Tax Calculator. -->
         <form action="tax_generator.php" method="post">
             <div id="data">
-                <label>Gross income:</label>
-                <input type="text" name="gross_income"><br>
+                <label for="gross_income">Gross income:</label>
+                <input type="text" inputmode="decimal" id="gross_income" name="gross_income" required><br>
 
-                <label>Deductions:</label>
-                <input type="text" name="deductions"><br>
+                <label for="deductions">Deductions:</label>
+                <input type="text" inputmode="decimal" id="deductions" name="deductions"><br>
+
+                <label for="rates">Tax rates:</label>
+                <select id="rates" name="rates">
+                    <option value="assignment">Assignment table</option>
+                    <option value="2026-27">2026-27 resident rates</option>
+                </select><br>
             </div>
 
             <div id="buttons">
