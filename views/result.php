@@ -59,11 +59,16 @@ if ($result) {
                     </thead>
                     <tbody>
 <?php foreach (PAY_PERIODS as $name => $times): ?>
+<?php
+// Subtracting the rounded amounts makes every row add up to the cent.
+$gross = per_period($result['gross_income'], $times);
+$tax = per_period($result['tax_due'], $times);
+?>
                         <tr class="active">
                             <th scope="row"><?php echo ucfirst($name); ?></th>
-                            <td class="optional"><?php echo money($result['gross_income'] / $times); ?></td>
-                            <td><?php echo money($result['tax_due'] / $times); ?></td>
-                            <td><?php echo money($result['left_after_tax'] / $times); ?></td>
+                            <td class="optional"><?php echo money($gross); ?></td>
+                            <td><?php echo money($tax); ?></td>
+                            <td><?php echo money($gross - $tax); ?></td>
                         </tr>
 <?php endforeach; ?>
                     </tbody>
@@ -92,7 +97,7 @@ if ($result) {
                             <td><?php echo $row['rate']; ?>%</td>
 <?php if ($result): ?>
                             <td class="optional"><?php echo money($row['amount']); ?></td>
-                            <td><?php echo money($row['tax']); ?></td>
+                            <td><?php echo money(to_cents($row['tax'])); ?></td>
 <?php endif; ?>
                         </tr>
 <?php endforeach; ?>

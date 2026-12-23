@@ -1,8 +1,8 @@
 <?php
 // The whole page. Needs $form, $errors, $result and $today from public/index.php.
-function money(float $amount): string
+function money(int $cents): string
 {
-    return '$' . number_format($amount, 2);
+    return '$' . number_format(intdiv($cents, 100)) . sprintf('.%02d', $cents % 100);
 }
 ?>
 <!DOCTYPE html>
