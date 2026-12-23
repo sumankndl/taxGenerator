@@ -254,6 +254,14 @@ $first_error = array_key_first($errors);
         </div>
     </main>
 
-<?php include __DIR__ . '/footer.php'; ?>
+<?php
+$footer = [
+    'name' => 'Tax Payable Calculator',
+    'tagline' => 'Australian income tax by bracket',
+    'repository' => 'https://github.com/sumankndl/taxGenerator',
+    'licence' => 'MIT License',
+];
+include __DIR__ . '/footer.php';
+?>
 </body>
 </html>

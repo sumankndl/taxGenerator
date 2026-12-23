@@ -103,7 +103,7 @@ html:not(.js) .js-only {
     display: none;
 }
 
-/* Footer, as on sumankandel.com */
+/* Footer: the sumankandel.com layout with this project's own identity. */
 .site-footer {
     border-top: 1px solid var(--hairline);
 }
@@ -131,9 +131,11 @@ html:not(.js) .js-only {
     font-family: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
     font-size: 0.75rem;
 }
-.footer-links {
+.footer-main nav {
     order: 3;
     grid-column: span 2;
+}
+.footer-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.5rem;
@@ -187,7 +189,18 @@ html:not(.js) .js-only {
 .footer-legal p {
     padding: 0.75rem 0;
 }
-.footer-legal button {
+.footer-policies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.footer-policies a,
+.footer-policies button {
+    display: inline-flex;
+    align-items: center;
     min-height: 44px;
     padding: 0;
     background: none;
@@ -201,7 +214,8 @@ html:not(.js) .js-only {
     cursor: pointer;
     transition: color 150ms;
 }
-.footer-legal button:hover {
+.footer-policies a:hover,
+.footer-policies button:hover {
     color: var(--cyan);
     text-decoration-color: var(--accent-line);
 }
@@ -640,7 +654,7 @@ summary {
     .footer-main {
         grid-template-columns: minmax(0, 1fr) auto auto;
     }
-    .footer-links {
+    .footer-main nav {
         order: 0;
         grid-column: auto;
     }
@@ -665,6 +679,11 @@ summary {
     }
     .result {
         padding: 2rem;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
     }
 }
 @media (prefers-reduced-motion: reduce) {

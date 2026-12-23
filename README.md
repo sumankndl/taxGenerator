@@ -28,7 +28,7 @@ This is a learning project, not tax advice.
 
 ## Design
 
-The logo, colours, fonts and footer come from [sumankandel.com](https://sumankandel.com). Geist and JetBrains Mono are used under the SIL Open Font License, included in `assets/`.
+The logo, colours, fonts and footer layout come from [sumankandel.com](https://sumankandel.com). Geist and JetBrains Mono are used under the SIL Open Font License, included in `assets/`.
 
 ## Test it
 
