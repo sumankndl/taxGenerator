@@ -25,6 +25,7 @@
     --accent-line: rgba(56, 189, 248, 0.45);
     --cyan: #38bdf8;
     --error: #fca5a5;
+    --warning: #fbbf24;
     --radius-control: 8px;
     --radius-card: 12px;
 }
@@ -263,6 +264,36 @@ h1 {
     min-width: 0;
 }
 
+/* The result on small screens, kept in view while the form is being filled in */
+.result-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+    min-height: 48px;
+    margin: 0 -1.25rem 1.25rem;
+    padding: 0.5rem 1.25rem;
+    background: var(--elevated);
+    border: solid var(--hairline);
+    border-width: 1px 0;
+    color: var(--fg-secondary);
+    text-decoration: none;
+}
+.result-bar strong {
+    color: var(--fg);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.out-of-date .total,
+.out-of-date strong {
+    color: var(--fg-muted);
+    text-decoration: line-through;
+}
+
 /* Form */
 .field {
     margin: 0 0 1.25rem;
@@ -415,6 +446,10 @@ legend {
 .check + .hint {
     margin-top: 0;
 }
+/* The historical rates have no levy. */
+form:has([value="assignment"]:checked) .levy {
+    display: none;
+}
 .with-period {
     display: flex;
     gap: 0.5rem;
@@ -431,52 +466,6 @@ select {
     border-radius: var(--radius-control);
     color: var(--fg);
     font: inherit;
-}
-
-/* Invoice items */
-.items {
-    margin-bottom: 0.75rem;
-}
-.item {
-    display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr) 44px;
-    gap: 0.5rem;
-    align-items: end;
-    padding-bottom: 1rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid var(--hairline);
-}
-.item .field {
-    margin: 0;
-}
-.item .wide,
-.item .error {
-    grid-column: 1 / -1;
-}
-.item .error {
-    margin: 0;
-}
-.item label {
-    font-size: 0.875rem;
-}
-.plain {
-    width: 100%;
-    min-height: 50px;
-    padding: 0 0.75rem;
-    background: var(--surface);
-    border: 1px solid var(--control-line);
-    border-radius: var(--radius-control);
-    color: var(--fg);
-    font: inherit;
-    font-variant-numeric: tabular-nums;
-}
-.invalid .plain {
-    border-color: var(--error);
-}
-.remove {
-    min-height: 50px;
-    padding: 0;
-    font-size: 1.25rem;
 }
 
 /* Result */
@@ -501,6 +490,13 @@ select {
     line-height: 1.15;
     overflow-wrap: anywhere;
     font-variant-numeric: tabular-nums;
+}
+.warning {
+    margin: 0.75rem 0 0;
+    padding: 0.75rem 1rem;
+    background: var(--elevated);
+    border-left: 3px solid var(--warning);
+    font-size: 0.9375rem;
 }
 .empty {
     margin: 0.25rem 0 0;
@@ -563,44 +559,11 @@ th:first-child {
     height: 100%;
     background: var(--cyan);
 }
-.applied th,
-.applied td {
-    background: var(--elevated);
-    color: var(--fg);
-    font-weight: 600;
-}
-.applied th {
-    box-shadow: inset 3px 0 var(--cyan);
-}
-.rules th:first-child {
-    padding-left: 0.75rem;
-}
-.rules th:last-child,
-.rules td:last-child {
-    padding-right: 0.75rem;
-}
 .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: 1.5rem;
-}
-.rules-card {
-    margin-top: 1.5rem;
-}
-summary {
-    min-height: 44px;
-    display: list-item;
-    align-content: center;
-    font-weight: 500;
-    cursor: pointer;
-    border-radius: var(--radius-control);
-}
-.rules-card table {
-    margin-top: 0.5rem;
-}
-.item-name {
-    overflow-wrap: anywhere;
 }
 .note {
     margin: 1rem 0 0;
@@ -619,25 +582,15 @@ summary {
     th {
         padding-left: 0.5rem;
     }
-    .rules th,
-    .rules td {
-        padding-left: 0.5rem;
-    }
-    .rules th:first-child {
-        padding-left: 0.5rem;
-    }
-    .rules th:last-child,
-    .rules td:last-child {
-        padding-right: 0.5rem;
-    }
-}
-@media (min-width: 22.5rem) {
-    .rules td {
-        white-space: nowrap;
-    }
 }
 @media (min-width: 40rem) {
     .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+    .result-bar {
+        margin-left: -2rem;
+        margin-right: -2rem;
         padding-left: 2rem;
         padding-right: 2rem;
     }
@@ -669,7 +622,15 @@ summary {
         padding-right: 3rem;
     }
 }
+@media (max-width: 55.99rem) {
+    html {
+        scroll-padding-top: 5rem;
+    }
+}
 @media (min-width: 56rem) {
+    .result-bar {
+        display: none;
+    }
     main {
         padding-top: 3.5rem;
     }
@@ -705,7 +666,6 @@ summary {
     .site-header,
     .site-footer,
     .intro,
-    .rules-card,
     .actions,
     form {
         display: none;
