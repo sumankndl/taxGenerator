@@ -1,0 +1,36 @@
+<?php
+// The calculator's original if-else code. The page no longer uses it. The tests
+// compare it with src/rates.php, so a mistake in either one is found.
+
+// Rates from docs/Tax_table.docx (Table 1. Resident tax rates).
+function tax_assignment_table(float $taxable_income): float
+{
+    if ($taxable_income <= 6000) {
+        return 0;
+    } elseif ($taxable_income <= 20000) {
+        return ($taxable_income - 6000) * 0.17;
+    } elseif ($taxable_income <= 50000) {
+        return (($taxable_income - 20000) * 0.30) + 2380;
+    } elseif ($taxable_income <= 60000) {
+        return (($taxable_income - 50000) * 0.42) + 11380;
+    } else {
+        return (($taxable_income - 60000) * 0.47) + 15580;
+    }
+}
+
+// Australian resident rates for 1 July 2026 to 30 June 2027.
+// Excludes the Medicare levy and tax offsets.
+function tax_2026_27(float $taxable_income): float
+{
+    if ($taxable_income <= 18200) {
+        return 0;
+    } elseif ($taxable_income <= 45000) {
+        return ($taxable_income - 18200) * 0.15;
+    } elseif ($taxable_income <= 135000) {
+        return (($taxable_income - 45000) * 0.30) + 4020;
+    } elseif ($taxable_income <= 190000) {
+        return (($taxable_income - 135000) * 0.37) + 31020;
+    } else {
+        return (($taxable_income - 190000) * 0.45) + 51370;
+    }
+}
