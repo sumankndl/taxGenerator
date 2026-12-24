@@ -23,11 +23,11 @@ function money(int $cents): string
             <a class="brand" href="https://sumankandel.com" aria-label="Suman Kandel, main website">
                 <img src="assets/sumanos-logo.webp" alt="" width="30" height="36">
             </a>
+            <h1>Tax Payable Calculator</h1>
         </div>
     </header>
 
     <main class="container">
-        <h1>Tax Payable Calculator</h1>
         <p class="intro">Enter your income to see the tax due, what is left after tax, and how much falls in each bracket.</p>
 
         <div class="layout">

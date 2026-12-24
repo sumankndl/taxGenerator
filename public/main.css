@@ -71,6 +71,7 @@ h2:focus {
 .site-header .container {
     display: flex;
     align-items: center;
+    gap: 0.5rem;
     min-height: 4rem;
 }
 .brand {
@@ -244,15 +245,14 @@ main {
 }
 h1 {
     margin: 0;
-    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-size: clamp(1.125rem, 2.5vw, 1.375rem);
     font-weight: 650;
-    letter-spacing: -0.035em;
-    line-height: 1.08;
-    text-wrap: balance;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
 }
 .intro {
     max-width: 40rem;
-    margin: 0.85rem 0 2rem;
+    margin: 0 0 2rem;
     color: var(--fg-secondary);
 }
 .layout {
@@ -663,7 +663,10 @@ th:first-child {
         --fg-secondary: #374151;
         --cyan: #0369a1;
     }
-    .site-header,
+    .site-header {
+        border: 0;
+    }
+    .brand,
     .site-footer,
     .intro,
     .actions,
