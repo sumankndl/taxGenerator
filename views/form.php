@@ -56,7 +56,7 @@
                 <!-- Hidden by main.css while the historical rates are chosen, because they have no levy. -->
                 <div class="field levy">
                     <label class="check"><input type="checkbox" name="levy" value="1" aria-describedby="levy_hint"<?php echo $form['levy'] ? ' checked' : ''; ?>> Add 2% Medicare levy</label>
-                    <p class="hint" id="levy_hint">You may pay less, or none, on a low income.</p>
+                    <p class="hint" id="levy_hint">On a low income you may pay less, or nothing.</p>
                 </div>
 
                 <div class="form-end">

@@ -38,8 +38,8 @@ $year = (new DateTime('now', new DateTimeZone('Australia/Melbourne')))->format('
 
     <dialog id="privacy" aria-labelledby="privacy_heading">
         <h2 id="privacy_heading">Privacy &amp; Data Notice</h2>
-        <p>What you type is sent to the server that runs this calculator, only to work out the result. The calculator does not save it.</p>
-        <p>The calculator does not use cookies, analytics or tracking.</p>
+        <p>What you type goes to the server that runs this calculator so it can work out the result. The calculator doesn't save it.</p>
+        <p>The calculator doesn't use cookies, analytics or tracking.</p>
         <p>Questions: <a href="mailto:info@sumankandel.com">info@sumankandel.com</a></p>
         <form method="dialog"><button class="primary">Close</button></form>
     </dialog>
