@@ -5,7 +5,7 @@ document.documentElement.classList.add('js');
 const form = document.querySelector('main form');
 const status = document.querySelector('#status');
 const announcer = document.querySelector('#announcer');
-const OUT_OF_DATE = 'You are seeing the last result. It could not be updated, so check your connection.';
+const OUT_OF_DATE = "This is your last result. It couldn't be updated, so check your connection.";
 let latest = 0;
 let timer;
 
@@ -72,7 +72,7 @@ document.addEventListener('click', async (event) => {
             await navigator.clipboard.writeText(document.querySelector('.result').dataset.summary);
             status.textContent = 'Result copied.';
         } catch {
-            status.textContent = 'Your browser blocked copying. Select the result and copy it instead.';
+            status.textContent = 'Your browser blocked copying. Select the result and copy it yourself.';
         }
     } else if (button.matches('[data-print]')) {
         window.print();

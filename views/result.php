@@ -25,10 +25,10 @@ if ($result) {
                 <h2 id="result_heading" tabindex="-1" autofocus>Tax due</h2>
                 <p class="total"><?php echo money($result['tax_due']); ?></p>
 <?php if ($result['levy_may_be_less']): ?>
-                <p class="warning">You may owe less than this. It includes the full 2% levy of <?php echo money($result['levy']); ?>. In <?php echo $rates['levy']['levy_year']; ?>, single people paid no levy up to $<?php echo number_format($rates['levy']['none_up_to']); ?> and a reduced levy up to $<?php echo number_format($rates['levy']['reduced_up_to']); ?>. This calculator does not have the limits for <?php echo $form['rates']; ?>.</p>
+                <p class="warning">You may owe less than this, because it includes the full 2% levy of <?php echo money($result['levy']); ?>. In <?php echo $rates['levy']['levy_year']; ?>, single people paid no levy up to $<?php echo number_format($rates['levy']['none_up_to']); ?> and a reduced levy up to $<?php echo number_format($rates['levy']['reduced_up_to']); ?>. The <?php echo $form['rates']; ?> limits aren't in this calculator.</p>
 <?php endif; ?>
 <?php if (rates_expired($form['rates'], $today)): ?>
-                <p class="warning">These rates ended on <?php echo date('j F Y', strtotime($rates['ends'])); ?>. Do not use them for income earned after that date.</p>
+                <p class="warning">These rates ended on <?php echo date('j F Y', strtotime($rates['ends'])); ?>. Don't use them for income you earned after that.</p>
 <?php endif; ?>
                 <dl class="figures">
                     <div><dt>Gross income</dt><dd><?php echo money($result['gross_income']); ?></dd></div>
@@ -105,12 +105,12 @@ $tax = per_period($result['tax_due'], $times);
                 </table>
 
 <?php if ($form['rates'] === 'assignment'): ?>
-                <p class="note">These old rates come from the original assignment and do not apply today.</p>
+                <p class="note">These are the old rates from the original class assignment. They don't apply today.</p>
 <?php else: ?>
-                <p class="note">For Australian residents for tax. Includes the low income tax offset. Does not include <?php echo $result && $result['levy'] > 0 ? '' : 'the Medicare levy, '; ?>the Medicare levy surcharge, other offsets or study loan repayments.</p>
+                <p class="note">These figures are for Australian residents for tax. They include the low income tax offset, but not <?php echo $result && $result['levy'] > 0 ? '' : 'the Medicare levy, '; ?>the Medicare levy surcharge, other offsets or study loan repayments.</p>
 <?php endif; ?>
 <?php if ($result): ?>
-                <p class="note">This calculation was done on <?php echo $today->format('d/m/Y'); ?>.</p>
+                <p class="note">Worked out on <?php echo $today->format('d/m/Y'); ?>.</p>
                 <div class="actions js-only">
                     <button type="button" class="secondary" data-copy>Copy result</button>
                     <button type="button" class="secondary" data-print>Print</button>

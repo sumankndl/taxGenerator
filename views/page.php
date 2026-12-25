@@ -28,7 +28,7 @@ function money(int $cents): string
     </header>
 
     <main class="container">
-        <p class="intro">Enter your income to see the tax due, what is left after tax, and how much falls in each bracket.</p>
+        <p class="intro">Enter your income to see your tax, bracket by bracket, and what you have left after it.</p>
 
         <div class="layout">
 <?php
